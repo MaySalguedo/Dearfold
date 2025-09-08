@@ -14,12 +14,6 @@
 
 		<ion-toolbar>
 
-			<ion-buttons slot="start">
-				<ion-button (click)="toggleMenu()" fill="clear" class="menu-button">
-					<ion-icon slot="icon-only" name="menu"></ion-icon>
-				</ion-button>
-			</ion-buttons>
-
 			@if (showBackButton){
 
 				<ion-buttons slot="start">
@@ -38,33 +32,15 @@
 			
 			<ion-buttons slot="end">
 
-				<div class="user-info">
+				<div class="user-info" (click)="toggleMenu()">
 
 					<span class="user-name"></span>
 
-					@if(user){
+					<ion-avatar class="user-avatar">
 
-						<ion-button fill="clear" (click)="logout()">
+						<img [src]="user ? user.picture : 'https://avatars.githubusercontent.com/u/0?v=4'">
 
-							<ion-icon class="log-out" slot="icon-only" name="log-in-outline"></ion-icon>
-
-						</ion-button>
-
-						<ion-avatar class="user-avatar">
-
-							<img [src]="user.picture">
-
-						</ion-avatar>
-
-					}@else{
-
-						<ion-button fill="clear" (click)="login()">
-
-							<ion-icon class="log-in" slot="icon-only" name="log-out-outline"></ion-icon>
-
-						</ion-button>
-
-					}
+					</ion-avatar>
 
 				</div>
 
@@ -78,6 +54,6 @@
 
 @if (isMenuOpen){
 
-	<app-side-bar-menu (onClose)="closeMenu()"></app-side-bar-menu>
+	<app-side-bar-menu [isLogged]="!!user" [isOpen]="isMenuOpen" (onClose)="closeMenu()" (onLogout)="logout()"></app-side-bar-menu>
 
 }

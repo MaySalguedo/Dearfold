@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { MenuController } from '@ionic/angular';
 import { Router } from '@angular/router';
 
@@ -11,7 +11,11 @@ import { Router } from '@angular/router';
 
 }) export class SideBarMenuComponent implements OnInit {
 
-	@Output() public onClose = new EventEmitter<any>();
+	@Input() public isLogged: boolean = false;
+	@Input() public isOpen: boolean  = false;
+
+	@Output() public onClose = new EventEmitter<void>();
+	@Output() public onLogout = new EventEmitter<void>();
 
 	public constructor(
 
@@ -35,6 +39,10 @@ import { Router } from '@angular/router';
 
 	}
 
-	public logout(): void {}
+	public logout(): void {
+
+		this.onLogout.emit();
+
+	}
 
 }

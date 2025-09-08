@@ -19,15 +19,7 @@ import { Issued } from '@models/issued.model';
 
 	public async ngOnInit(): Promise<void> {
 
-		/*try {
-
-			console.log(await this.authService.status());
-
-		}catch(e: any){
-
-			console.log(e, e?.error?.message);
-
-		}/**/
+		//console.log(process);
 
 	}
 
