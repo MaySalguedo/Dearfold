@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, Input } from '@angular/core';
 import { Location } from '@angular/common';
 import { Router } from '@angular/router';
+import { HeaderService } from '@feature/services/header/header.service';
 import { Observable } from 'rxjs';
 import { AuthService } from '@auth/auth.service';
 import { TokenService } from '@token/token.service';
@@ -16,7 +17,6 @@ import { Issued } from '@models/issued.model';
 
 }) export class HeaderComponent implements OnInit, OnDestroy {
 
-	@Input() public title: string = 'Page';
 	@Input() public showBackButton: boolean = false;
 	public isExpanded: boolean = false;
 	public isMenuOpen: boolean = false;
@@ -24,16 +24,30 @@ import { Issued } from '@models/issued.model';
 	public loggedUser$: Observable<User & Issued | undefined> = this.authService.loggedUser$;
 	public user: User & Issued | undefined;
 
+	public isShown$: Observable<boolean> = this.headerService.isShown$;
+	public title: string = 'Page';
+
 	public constructor(
 
 		private router: Router,
 		private location: Location,
 		private authService: AuthService,
-		private tokenService: TokenService
+		private tokenService: TokenService,
+		private headerService: HeaderService
 
 	) {}
 
 	public ngOnInit(): void {
+
+		this.isShown$.subscribe({
+
+			next: (t) => {
+
+				this.title = this.headerService.pageMessage;
+
+			}, error: (e) => console.log(e)
+
+		});
 
 		this.loggedUser$.subscribe({
 
@@ -75,6 +89,7 @@ import { Issued } from '@models/issued.model';
 
 	public async logout(): Promise<void> {
 
+		this.headerService.hide();
 		this.tokenService.removeAccess();
 		this.router.navigate(['/login']);
 

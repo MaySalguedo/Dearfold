@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { HeaderService } from '@feature/services/header/header.service';
 import { AuthService } from '@auth/auth.service';
 import { TokenService } from '@token/token.service';
 import { User } from '@user/entity/user.entity';
@@ -15,12 +16,12 @@ import { Issued } from '@models/issued.model';
 
 	public user: User & Issued | undefined;
 
-	public constructor(private authService: AuthService, private tokenService: TokenService) {}
+	public constructor(private headerService: HeaderService) {
 
-	public async ngOnInit(): Promise<void> {
-
-		//console.log(process);
+		this.headerService.show('Home');
 
 	}
+
+	public ngOnInit(): void {}
 
 }

@@ -9,6 +9,7 @@
 
 			"@shared/*": ["src/app/shared/*"],
 			"@core/*": ["src/app/core/*"],
+			"@feature/*": ["src/app/feature/*"],
 			"@guards/*": ["src/app/core/guards/*"],
 			"@environment/*": ["src/environments/*"],
 			"@models/*": ["src/domain/models/*"],

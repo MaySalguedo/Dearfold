@@ -8,6 +8,7 @@ import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
 
 import { CoreModule } from '@core/core.module';
+import { FeatureModule } from '@feature/feature.module';
 
 @NgModule({
 
@@ -17,7 +18,7 @@ import { CoreModule } from '@core/core.module';
 
 	], imports: [
 
-		BrowserModule, IonicModule.forRoot(), AppRoutingModule, CoreModule
+		BrowserModule, IonicModule.forRoot(), AppRoutingModule, CoreModule, FeatureModule
 
 	], providers: [
 

@@ -5,7 +5,8 @@ import { Router } from '@angular/router';
 import { AuthService } from '@auth/auth.service';
 import { Credential } from '@models/credential.model';
 import { SwalService, ErrorMessage } from '@shared/services/swal/swal.service';
-import { LoadingService } from '@shared/services/loading/loading.service';
+import { LoadingService } from '@feature/services/loading/loading.service';
+import { HeaderService } from '@feature/services/header/header.service';
 import { User } from '@user/entity/user.entity';
 import { Attribute } from '@repo-types/attribute.type';
 
@@ -32,11 +33,16 @@ import { Attribute } from '@repo-types/attribute.type';
 		private authService: AuthService,
 		private swalService: SwalService,
 		private loadingService: LoadingService,
+		private headerService: HeaderService,
 		private router: Router
 
 	) {}
 
-	public ngOnInit(): void {}
+	public ngOnInit(): void {
+
+		this.headerService.hide();
+
+	}
 
 	public async onSubmit(formData: Partial<{ name: string; email: string; password: string | null }>): Promise<void> {
 

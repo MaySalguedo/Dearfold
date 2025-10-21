@@ -7,8 +7,9 @@ import { TokenService } from '@token/token.service';
 import { SessionService } from '@session/session.service';
 import { User } from '@user/entity/user.entity';
 import { Issued } from '@models/issued.model';
+import { HeaderService } from '@feature/services/header/header.service';
 import { SwalService, ErrorMessage } from '@shared/services/swal/swal.service';
-import { LoadingService } from '@shared/services/loading/loading.service';
+import { LoadingService } from '@feature/services/loading/loading.service';
 import { Credential } from '@models/credential.model';
 import { Token } from '@models/token.model';
 
@@ -36,11 +37,16 @@ import { Token } from '@models/token.model';
 		private sessionService: SessionService,
 		private swalService: SwalService,
 		private loadingService: LoadingService,
+		private headerService: HeaderService,
 		private router: Router
 
 	) {}
 
-	public ngOnInit(): void {}
+	public ngOnInit(): void {
+
+		this.headerService.hide();
+
+	}
 
 	public async onSubmit(): Promise<void> {
 
@@ -88,6 +94,8 @@ import { Token } from '@models/token.model';
 			if (!user) throw new Error('Unable to access due to user');
 
 			this.authService.setUser(user);
+
+			this.headerService.show('Home');
 
 			this.router.navigate(['/home']);
 
